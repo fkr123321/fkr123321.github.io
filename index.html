@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>我的编程作品集</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background-color: #f0f0f0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .main-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 15px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        .main-button:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        .home-title {
+            font-size: 24px;
+            text-align: center;
+            margin: 20px 0 10px;
+        }
+        .home-subtitle {
+            font-size: 16px;
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .works-container {
+            max-height: 65vh;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin-top: 10px;
+        }
+        .pinned-work {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+        }
+        .pinned-label {
+            display: inline-block;
+            background-color: #ffc107;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        .work-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .work-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .work-link {
+            color: #4CAF50;
+            text-decoration: none;
+            word-break: break-all;
+            cursor: pointer;
+        }
+        /* 抽屉样式 */
+        .drawer {
+            position: fixed;
+            bottom: -300px;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+        .drawer.open {
+            bottom: 0;
+        }
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .drawer-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        .qq-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .qq-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin: 15px 0;
+        }
+        .copy-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(76,175,80,0.3);
+            transition: all 0.3s;
+        }
+        .copy-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        .overlay.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态按钮区 -->
+    <div style="text-align: center; margin: 20px 0;">
+        <button id="switchButton" class="main-button" onclick="switchTabs()">查看作品</button>
+        <button class="main-button" onclick="showDrawer()">联系我们</button>
+    </div>
+
+    <!-- 首页内容 -->
+    <div id="home" class="tab-content active">
+        <h1 class="home-title">欢迎来到我的编程作品集</h1>
+        <p class="home-subtitle">点击上方按钮开始体验</p>
+    </div>
+
+    <!-- 作品页内容 -->
+    <div id="works" class="tab-content">
+        <h1 style="text-align: center;">我的作品列表</h1>
+        
+        <div class="works-container">
+            <!-- 置顶作品（前3个）- 保持原样 -->
+            <div class="work-item pinned-work">
+                <div class="work-title">指尖闯关 <span class="pinned-label">置顶</span></div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=242724271&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item pinned-work">
+                <div class="work-title">跑酷教程 <span class="pinned-label">置顶</span></div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=243777752&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item pinned-work">
+                <div class="work-title">LEVEL DEVIL 2 <span class="pinned-label">置顶</span></div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=265594442&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <!-- 普通作品列表（1-26） -->
+            <div class="work-item">
+                <div class="work-title">找不同</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=229618455&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">大地图跑酷</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=248038515&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">方块跑酷</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=229565280&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">密码机</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=260275446&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">kid过桥</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=257137212&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">号数抽取系统</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=259555780&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">我的世界2d版</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=257337873&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">跑酷教程2</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=252058414&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">色肓派对</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=254841458&type=1" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">联机测试</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=249014765&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">非线性教程</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=253932679&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">普通列表12</div>
+                <a href="https://example.com/normal12" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">抽奖机教程</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=251842974&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">逐帧播放器</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=251370587&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">高级打字特效</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=251410904&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">惯性滑动教程</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=251366287&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">一步执行用法</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=250025767&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">跳跃的方块</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=246876356&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">躲避球</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=245815866&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">简单的画笔</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=248981258&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">跑酷模板</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=247961003&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">熄灯游戏</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=245680062&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">无函数大地图</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=248151149&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">方块de跑酷</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=244727579&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">方块格斗</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=229678346&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+            
+            <div class="work-item">
+                <div class="work-title">坦克大作战-v5</div>
+                <a href="https://shequ.codemao.cn/mobile/work?workid=241298727&type=18" class="work-link" target="_blank" rel="noopener noreferrer">点击游玩</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 抽屉式QQ展示 -->
+    <div class="overlay" id="overlay"></div>
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <div class="drawer-title">联系我们</div>
+            <button class="close-btn" onclick="hideDrawer()">×</button>
+        </div>
+        <div class="qq-container">
+            <div>我的QQ号：</div>
+            <div class="qq-number" id="qqNumber">3943751723</div>
+            <button class="copy-btn" onclick="copyQQ()">复制QQ号</button>
+        </div>
+    </div>
+
+    <script>
+        // 动态切换按钮文本和功能
+        function switchTabs() {
+            const homeTab = document.getElementById('home');
+            const worksTab = document.getElementById('works');
+            const switchBtn = document.getElementById('switchButton');
+            
+            if (homeTab.classList.contains('active')) {
+                homeTab.classList.remove('active');
+                worksTab.classList.add('active');
+                switchBtn.textContent = '返回首页';
+            } else {
+                worksTab.classList.remove('active');
+                homeTab.classList.add('active');
+                switchBtn.textContent = '查看作品';
+            }
+        }
+        
+        // 显示抽屉
+        function showDrawer() {
+            document.getElementById('drawer').classList.add('open');
+            document.getElementById('overlay').classList.add('active');
+        }
+        
+        // 隐藏抽屉
+        function hideDrawer() {
+            document.getElementById('drawer').classList.remove('open');
+            document.getElementById('overlay').classList.remove('active');
+        }
+        
+        // 复制QQ号功能
+        function copyQQ() {
+            const qq = document.getElementById('qqNumber').innerText;
+            navigator.clipboard.writeText(qq).then(() => {
+                alert('QQ号已复制: ' + qq);
+                hideDrawer();
+            });
+        }
+        
+        // 点击遮罩关闭抽屉
+        document.getElementById('overlay').addEventListener('click', hideDrawer);
+        
+        // 终极跳转保障
+        document.querySelectorAll('.work-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(!this.getAttribute('href')) return;
+                window.open(this.href, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
